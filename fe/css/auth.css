@@ -1,0 +1,543 @@
+/* Auth System Styles */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+            url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;   padding: 20px;
+}
+
+.auth-wrapper {
+  width: 100%;
+  max-width: 420px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.auth-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* remove extra blue line - keep minimal indicator by color only when active if needed */
+.auth-card::before {
+  content: none;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.auth-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-primary-900);
+  margin-bottom: 8px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.auth-header .subtitle {
+  font-size: 14px;
+  color: var(--gray-500);
+  line-height: 1.5;
+}
+
+/* Form Styles */
+.auth-form {
+  width: 100%;
+}
+
+.form-section {
+  margin-bottom: 32px;
+}
+
+.form-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary-900);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--gray-200);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.form-group {
+  position: relative;
+}
+
+/* password field container with toggle icon */
+.password-wrapper {
+  position: relative;
+}
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--gray-500);
+}
+.password-toggle:hover {
+  color: var(--gray-700);
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-700);
+  margin-bottom: 12px; /* more breathing room */
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.required {
+  color: var(--color-danger-600);
+  margin-left: 2px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  background: white;
+  transition: all 0.2s ease;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-500) 20%, transparent);
+  background: var(--gray-50);
+}
+
+/* 🔧 GIẢM NHẸ HIỂN THỊ LỖI: CHỈ VIỀN ĐỎ, KHÔNG NỀN ĐỎ */
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+  border-color: var(--color-danger-600);
+  /* background: #fef2f2;  ← ĐÃ XOÁ */
+}
+
+.form-group input.error:focus,
+.form-group select.error:focus,
+.form-group textarea.error:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger-600) 20%, transparent);
+}
+
+.error-text {
+  display: block;
+  font-size: 12px;
+  color: #b91c1c;        /* Đỏ đậm hơn một chút cho dễ đọc */
+  margin-top: 6px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Social login buttons - simple styling */
+.social-login {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  margin: 16px 0;
+}
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 14px;
+}
+.social-btn.google {
+  border-color: #db4437;
+  color: #db4437;
+}
+.social-btn.google:hover {
+  background: #fce8e6;
+}
+.social-btn.github {
+  border-color: #333;
+  color: #333;
+}
+.social-btn.github:hover {
+  background: #f0f0f0;
+}
+
+/* responsive tweaks for auth card */
+.auth-wrapper {
+  max-width: 600px; /* allow a bit more width for registration form */
+}
+
+/* checkbox groups (agree terms, remember me) */
+.form-group.checkbox-group,
+.form-actions .remember-label,
+.terms-section .terms-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ensure card does not jump height when switching forms */
+.auth-card {
+  transition: height 0.3s ease;
+  min-height: 500px; /* base min height to reduce jank */
+}
+
+/* remove blue border on mobile small screens */
+@media (max-width: 640px) {
+  .auth-card {
+    padding: 30px 20px;
+  }
+}
+
+/* other existing styles kept below */
+
+/* Role Selector (giữ nguyên) */
+.role-selector-container {
+  background: var(--gray-50);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 32px;
+  border: 1px solid var(--gray-200);
+  max-width: 100%;
+}
+
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px; /* tighter gap */
+}
+
+.role-card {
+  background: white;
+  border: 2px solid var(--color-primary-500);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.role-card .role-title {
+  color: var(--color-primary-700);
+}
+
+.role-card.active {
+  border-color: var(--color-primary-800);
+  background: linear-gradient(135deg, var(--color-primary-50) 0%, var(--color-primary-100) 100%);
+}
+
+.role-selector-label {
+  font-size: 14px;
+  color: var(--gray-500);
+  margin-bottom: 16px;
+  text-align: center;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.role-card {
+  background: white;
+  border: 2px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.role-card:hover {
+  border-color: var(--color-primary-500);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.role-card.active {
+  border-color: var(--color-primary-800);
+  background: linear-gradient(135deg, var(--color-primary-50) 0%, var(--color-primary-100) 100%);
+}
+
+.role-card.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-primary-800);
+}
+
+.role-icon {
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 48px;
+}
+
+.role-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary-900);
+  margin-bottom: 6px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.role-desc {
+  font-size: 13px;
+  color: var(--gray-500);
+  line-height: 1.4;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Terms & Conditions section */
+.terms-section {
+  margin: 24px 0 32px;
+  padding: 16px 20px; /* balanced horizontal padding */
+  background: var(--gray-50);
+  border-radius: 8px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.terms-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap; /* allow text to wrap cleanly on narrow screens */
+}
+
+.terms-container input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--color-primary-800);
+  flex-shrink: 0;
+  outline: none; /* remove browser default focus ring */
+}
+
+/* fallback for non-focus-visible supporting browsers */
+.terms-container input[type="checkbox"]:focus {
+  outline: none;
+}
+
+.terms-container input[type="checkbox"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+  border-radius: 4px;
+}
+
+.terms-container input[type="checkbox"]:hover {
+  filter: brightness(1.1);
+}
+
+.terms-text {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--gray-700);
+  flex: 1 1 auto;          /* take remaining space and wrap */
+  min-width: 0;            /* allow the text to break inside flexbox */
+}
+
+.terms-text a {
+  color: var(--color-primary-800);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.terms-text a:hover {
+  text-decoration: underline;
+}
+
+.terms-error {
+  display: block !important;
+  margin-top: 8px !important;
+}
+
+/* 🔧 CĂN CHỈNH LẠI FORM ACTIONS */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-200);
+  flex-wrap: wrap;         /* Cho phép xuống dòng nếu cần */
+  gap: 12px;               /* Khoảng cách khi wrap */
+}
+
+.remember-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--gray-700);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  white-space: nowrap;      /* Giữ chữ trên một dòng */
+}
+
+.remember-label input[type="checkbox"] {
+  accent-color: var(--color-primary-800);
+}
+
+.forgot-link {
+  font-size: 14px;
+  color: var(--color-primary-800);
+  text-decoration: none;
+  font-weight: 500;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.forgot-link:hover {
+  color: var(--color-primary-700);
+  text-decoration: underline;
+}
+
+/* 🔧 NÚT ĐĂNG NHẬP NỔI BẬT HƠN */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--color-primary-800);               /* Màu đồng nhất thay vì gradient */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;                   /* Tăng độ đậm chữ */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);  /* Thêm shadow nhẹ */
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: var(--color-primary-700);                /* Sáng hơn khi hover */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary-800) 30%, transparent);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Footer */
+.auth-footer {
+  text-align: center;
+  font-size: 14px;
+  color: var(--gray-500);
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--gray-200);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.auth-footer a {
+  color: var(--color-primary-800);
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 4px;
+  transition: color 0.2s ease;
+}
+
+.auth-footer a:hover {
+  color: var(--color-primary-700);
+  text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🔧 RESPONSIVE: XỬ LÝ KHI MÀN HÌNH QUÁ NHỎ */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 32px 24px;
+  }
+  
+  .role-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+    align-items: center;      /* Căn giữa cho đẹp */
+    gap: 16px;
+  }
+  
+  .remember-label {
+    white-space: normal;      /* Cho phép xuống dòng nếu cần */
+    justify-content: center;
+  }
+  
+  .forgot-link {
+    white-space: normal;
+  }
+  
+  .auth-header h1 {
+    font-size: 24px;
+  }
+}
